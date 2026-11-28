@@ -3646,7 +3646,7 @@ body.quick-questions-open {
     padding: clamp(125px, 15vh, 175px) 0 clamp(80px, 10vh, 110px);
     overflow: hidden;
     background-color: var(--bg);
-    background-image: url('../assets/katlen-hero.png');
+    background-image: url('../assets/katlen-hero.webp');
     background-size: cover;
     background-position: center 42%;
     background-repeat: no-repeat;
