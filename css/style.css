@@ -394,6 +394,19 @@ p {
     white-space: nowrap;
 }
 
+.brand-text:has(.brand-registration) .brand-sub {
+    font-size: 10px;
+    letter-spacing: .035em;
+}
+
+.brand-registration {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 8px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
 
 /* =========================================================
    MENU

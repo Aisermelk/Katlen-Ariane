@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Obrigada | Katlen Ariane</title>
+    <title>Obrigada | Ariane Oliveira</title>
 
     <meta name="description" content="Obrigada pela sua confiança. Envie suas 3 perguntas pelo WhatsApp.">
     <meta name="theme-color" content="#F9F7F4">
@@ -21,7 +21,7 @@
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;500;600&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=ariane-oliveira">
     <style>
     /* =========================================================
        PÁGINA DE OBRIGADO — complementa css/style.css
@@ -198,9 +198,6 @@
             min-width: 0;
         }
 
-        .thanks-header .brand-sub {
-            display: none;
-        }
     }
 
     /* garante que [hidden] vença os display: dos botões */
@@ -211,7 +208,8 @@
 
     <!-- V8 LOADER (Pixel/Analytics, contato e WhatsApp vêm do painel) -->
     <script
-        src="js/v8-loader.js"
+        src="js/v8-loader.js?v=ariane-oliveira"
+        data-static-seo-text
         data-project-id="be844101-c846-491b-bcf8-87626d91cffe"
         data-api-url="https://v8adminuniversal.aisermelk.workers.dev">
     </script>
@@ -223,7 +221,7 @@
     <header class="site-header thanks-header">
         <div class="container nav-inner">
 
-            <a class="brand" href="/" aria-label="Katlen Ariane - voltar ao site">
+            <a class="brand" href="/" aria-label="Ariane Oliveira - voltar ao site">
 
                 <picture class="brand-logo">
                     <img
@@ -236,8 +234,9 @@
                 </picture>
 
                 <span class="brand-text">
-                    <span class="brand-name">Katlen Ariane</span>
-                    <span class="brand-sub">TERAPEUTA &amp; CARTOMANTE</span>
+                    <span class="brand-name">Ariane Oliveira</span>
+                    <span class="brand-sub">Psicanalista Clínica</span>
+                    <span class="brand-registration">CBPC 2022-6172</span>
                 </span>
 
             </a>
@@ -308,7 +307,7 @@
     <!-- FOOTER -->
     <footer class="site-footer thanks-footer">
         <div class="container footer-bottom">
-            <span data-current-year>© 2026 Katlen Ariane. Todos os direitos reservados.</span>
+            <span data-current-year>© 2026 Ariane Oliveira. Todos os direitos reservados.</span>
             <a href="/" style="color:rgba(255,255,255,.6)">Voltar ao site</a>
         </div>
     </footer>
@@ -324,12 +323,12 @@
             var title = document.title;
 
             var message =
-                "Olá, Katlen! Acabei de pagar as 3 perguntas. " +
+                "Olá, Ariane! Acabei de pagar as 3 perguntas. " +
                 "Seguem as minhas perguntas:\n\n1) \n2) \n3) ";
 
             // Ano do rodapé
             document.querySelectorAll("[data-current-year]").forEach(function (el) {
-                el.textContent = "© " + new Date().getFullYear() + " Katlen Ariane. Todos os direitos reservados.";
+                el.textContent = "© " + new Date().getFullYear() + " Ariane Oliveira. Todos os direitos reservados.";
             });
 
             function setup() {

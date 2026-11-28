@@ -15,6 +15,7 @@
  * envia nativamente e copia o lead pro painel.
  *
  * TEXTO / LINKS
+ *   data-static-seo-text          preserva título e descrições definidos na página
  *   data-v8="contact.whatsapp"      texto do campo; em <a> define o href (wa.me/mailto/tel/URL)
  *   data-v8-text="true"             (em <a>) troca também o texto do link pelo valor
  *   data-v8-href="social.instagram" define href
@@ -197,12 +198,14 @@
   }
   function applySeo(cfg) {
     var seo = cfg.seo || {};
-    if (seo.title) document.title = seo.title;
-    setMeta('meta[name="description"]', { tag: "meta", attrs: { name: "description" }, valueAttr: "content" }, seo.description);
+    if (!script || !script.hasAttribute("data-static-seo-text")) {
+      if (seo.title) document.title = seo.title;
+      setMeta('meta[name="description"]', { tag: "meta", attrs: { name: "description" }, valueAttr: "content" }, seo.description);
+      setMeta('meta[property="og:title"]', { tag: "meta", attrs: { property: "og:title" }, valueAttr: "content" }, seo.title);
+      setMeta('meta[property="og:description"]', { tag: "meta", attrs: { property: "og:description" }, valueAttr: "content" }, seo.description);
+    }
     setMeta('meta[name="keywords"]', { tag: "meta", attrs: { name: "keywords" }, valueAttr: "content" }, seo.keywords);
     setMeta('meta[name="robots"]', { tag: "meta", attrs: { name: "robots" }, valueAttr: "content" }, seo.robots);
-    setMeta('meta[property="og:title"]', { tag: "meta", attrs: { property: "og:title" }, valueAttr: "content" }, seo.title);
-    setMeta('meta[property="og:description"]', { tag: "meta", attrs: { property: "og:description" }, valueAttr: "content" }, seo.description);
     setMeta('meta[property="og:image"]', { tag: "meta", attrs: { property: "og:image" }, valueAttr: "content" }, safeUrl(seo.ogImage));
     setMeta('link[rel="canonical"]', { tag: "link", attrs: { rel: "canonical" }, valueAttr: "href" }, safeUrl(seo.canonical));
   }
