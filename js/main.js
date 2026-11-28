@@ -171,7 +171,7 @@ function setupSmoothNavigation() {
                             );
 
                         if (
-                            !targetId ||
+                            !targetId?.startsWith("#") ||
                             targetId === "#"
                         ) {
                             return;
@@ -582,6 +582,47 @@ function setupQuickQuestionsPopup() {
 }
 
 
+function setupWhatsAppForm() {
+    const form = getElement("main-form");
+    if (!form) {
+        return;
+    }
+
+    const contactLink = getElement("contact-whatsapp");
+    const status = getElement("contact-form-status");
+
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const destination = new URL(contactLink.href);
+        if (destination.origin !== "https://wa.me") {
+            status.textContent = "O WhatsApp ainda não está disponível. Tente novamente em instantes.";
+            return;
+        }
+
+        const data = new FormData(form);
+        const service = form.elements.busca_atendimento.selectedOptions[0].textContent.trim();
+        const message = [
+            "Olá, Ariane! Gostaria de saber mais sobre o atendimento.",
+            "",
+            "Nome: " + data.get("nome").trim(),
+            "WhatsApp: " + data.get("whatsapp").trim(),
+            "E-mail: " + data.get("email").trim(),
+            "Interesse: " + service,
+        ];
+
+        const detail = data.get("mensagem").trim();
+        if (detail) {
+            message.push("Mensagem: " + detail);
+        }
+
+        status.textContent = "";
+        destination.searchParams.set("text", message.join("\n"));
+        window.location.assign(destination.href);
+    });
+}
+
+
 /* =========================================================
    INTERFACE
    ========================================================= */
@@ -593,6 +634,8 @@ function initInterface() {
     setupMobileMenu();
 
     setupQuickQuestionsPopup();
+
+    setupWhatsAppForm();
 
     setupSmoothNavigation();
 

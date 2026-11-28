@@ -313,7 +313,8 @@
 
                         <a
                             href="#contato"
-                            class="btn btn-primary">
+                            class="btn btn-primary"
+                            data-v8-href="contact.whatsapp">
 
                             Quero conversar
 
@@ -1005,6 +1006,7 @@
                     <a
                         href="#"
                         class="contact-whatsapp"
+                        id="contact-whatsapp"
                         data-v8="contact.whatsapp">
 
                         Falar pelo WhatsApp
@@ -1023,10 +1025,7 @@
 
                     <form
                         id="main-form"
-                        data-v8-form
-                        method="POST"
-                        action=""
-                        novalidate>
+                        method="POST">
 
                         <div class="form-row">
 
@@ -1120,9 +1119,11 @@
                             type="submit"
                             class="btn btn-primary w-full">
 
-                            Quero entrar em contato
+                            Continuar no WhatsApp
 
                         </button>
+
+                        <p id="contact-form-status" role="status"></p>
 
                     </form>
 
@@ -1154,9 +1155,8 @@
                     </h2>
 
                     <p>
-                        As informações enviadas por meio deste site
-                        são utilizadas exclusivamente para possibilitar
-                        o contato e o atendimento solicitado.
+                        Os dados do formulário preenchem uma mensagem no WhatsApp.
+                        Você pode revisar a mensagem antes de enviá-la.
                     </p>
 
                     <p>
@@ -1166,7 +1166,7 @@
                     </p>
 
                     <p>
-                        Ao enviar o formulário, você declara estar de
+                        Ao enviar a mensagem, você declara estar de
                         acordo com o uso das informações para as
                         finalidades descritas nesta política.
                     </p>
@@ -1471,7 +1471,7 @@
     ====================================================== -->
 
     <script
-        src="js/main.js"
+        src="js/main.js?v=contato-whatsapp"
         defer>
     </script>
 
